@@ -24,7 +24,7 @@ python -m http.server 8000
 ### 方案一：GitHub Pages（推荐）
 
 1. 创建 GitHub 仓库
-2. 上传项目文件
+2. 上传项目文件夹
 3. 进入仓库 Settings → Pages
 4. 选择 main 分支，点击 Save
 5. 等待部署完成，访问提供的 URL
