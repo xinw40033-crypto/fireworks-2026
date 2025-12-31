@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>烟花效果 - 2026 Happy New Year</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #000011, #000033);
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        #canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #cameraContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid #002FA7;
+        }
+
+        #video {
+            width: 320px;
+            height: 240px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        #toggleCamera {
+            background: linear-gradient(135deg, #002FA7, #FF2E9F);
+            color: #F0F8FF;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        #toggleCamera:hover {
+            transform: scale(1.05);
+        }
+
+        #gestureStatus {
+            color: #F0F8FF;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        #status {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #F0F8FF;
+            font-size: 18px;
+            text-align: center;
+            z-index: 1000;
+            text-shadow: 0 0 10px #002FA7;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div id="cameraContainer">
+        <button id="toggleCamera">打开摄像头</button>
+        <video id="video" autoplay playsinline></video>
+        <div id="gestureStatus"></div>
+    </div>
+    
+    <div id="status">5朵烟花绽放中...</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
